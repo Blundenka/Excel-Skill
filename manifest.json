@@ -1,0 +1,41 @@
+{
+  "schema": "1.0",
+  "name": "ReadExcelSkill",
+  "description": "Reads Excel spreadsheets and interprets headers, cells, and formulas with a focus on uptime and production metrics.",
+  "publisher": "YourCompanyName",
+  "version": "1.0.0",
+  "endpoints": [
+    {
+      "url": "https://yourdomain.com/api/read-excel",
+      "method": "POST",
+      "description": "Accepts an Excel file URL or binary data, parses the sheet, and returns structured information.",
+      "inputs": {
+        "fileUrl": {
+          "type": "string",
+          "description": "The HTTPS link to the Excel file (.xlsx or .csv) to be analyzed."
+        },
+        "sheetName": {
+          "type": "string",
+          "description": "Optional: The name of the worksheet to read."
+        }
+      },
+      "outputs": {
+        "headers": {
+          "type": "array",
+          "description": "List of column headers detected in the sheet."
+        },
+        "rows": {
+          "type": "array",
+          "description": "Structured row data extracted from the sheet."
+        },
+        "uptimeSummary": {
+          "type": "string",
+          "description": "A plain‑language summary of uptime, downtime, and related metrics."
+        }
+      }
+    }
+  ],
+  "authentication": {
+    "type": "none"
+  }
+}
